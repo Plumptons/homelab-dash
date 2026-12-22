@@ -1,9 +1,8 @@
 # Add this service to the existing media stack compose file.
-# Point build at the folder that holds this project's Dockerfile.
 # Then open http://<this-machine> with no port number.
 services:
   hub:
-    build: M:/configs/hub
+    image: ghcr.io/plumptons/homelab-dash:latest
     container_name: hub
     ports:
       - "80:3000"

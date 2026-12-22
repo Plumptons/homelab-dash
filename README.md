@@ -28,11 +28,11 @@ AZW3 to EPUB and Configarr stay on the list so the stack is complete. They have 
 
 ## Add it to the media stack
 
-Copy this project onto the media server, for example `M:/configs/hub`. Then add this service to the existing compose file:
+Add this service to the existing compose file. It pulls the published image, the same way the other services do:
 
 ```yaml
   hub:
-    build: M:/configs/hub
+    image: ghcr.io/plumptons/homelab-dash:latest
     container_name: hub
     ports:
       - "80:3000"
@@ -41,19 +41,21 @@ Copy this project onto the media server, for example `M:/configs/hub`. Then add 
     restart: unless-stopped
 ```
 
-Change `build` if the files live in a different folder. From the compose file's directory:
+Then, from the compose file's directory:
 
 ```bash
-docker compose up -d --build hub
+docker compose up -d hub
 ```
 
-Then open `http://<media-server-ip>`.
+Open `http://<media-server-ip>`.
 
 Port 80 must be free on the host. If something else already uses it, change the left-hand side of `"80:3000"` to another port.
 
+The image is published to GitHub Container Registry by `.github/workflows/docker-publish.yml` when this project is on GitHub as `Plumptons/homelab-dash`. Make the GHCR package public so the media server can pull it without logging in.
+
 ## Run the hub on its own
 
-From this folder:
+From this folder, pull the image or build it locally:
 
 ```bash
 docker compose up -d --build

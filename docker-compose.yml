@@ -1,5 +1,6 @@
 services:
   hub:
+    image: ghcr.io/plumptons/homelab-dash:latest
     build: .
     container_name: hub
     ports:
