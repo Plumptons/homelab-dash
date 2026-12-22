@@ -1,0 +1,11 @@
+# Add this service to the existing media stack compose file.
+# Then open http://<this-machine> with no port number.
+services:
+  hub:
+    build: .
+    container_name: hub
+    ports:
+      - "80:3000"
+    environment:
+      - TZ=Pacific/Auckland
+    restart: unless-stopped
