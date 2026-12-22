@@ -26,19 +26,38 @@ Links use the hostname or IP of the page you opened. If you browse to `http://19
 
 AZW3 to EPUB and Configarr stay on the list so the stack is complete. They have no web UI.
 
-## Run with Docker
+## Add it to the media stack
 
-From this folder, on the same machine as the other containers:
+Copy this project onto the media server, for example `M:/configs/hub`. Then add this service to the existing compose file:
+
+```yaml
+  hub:
+    build: M:/configs/hub
+    container_name: hub
+    ports:
+      - "80:3000"
+    environment:
+      - TZ=Pacific/Auckland
+    restart: unless-stopped
+```
+
+Change `build` if the files live in a different folder. From the compose file's directory:
+
+```bash
+docker compose up -d --build hub
+```
+
+Then open `http://<media-server-ip>`.
+
+Port 80 must be free on the host. If something else already uses it, change the left-hand side of `"80:3000"` to another port.
+
+## Run the hub on its own
+
+From this folder:
 
 ```bash
 docker compose up -d --build
 ```
-
-Then open [http://localhost](http://localhost).
-
-To keep the hub in the existing stack compose file, copy the `hub` service from `compose.hub.yml` into that file and rebuild.
-
-Port 80 must be free on the host. If something else already uses it, change the left-hand side of `"80:3000"` to another port.
 
 ## Run locally
 
